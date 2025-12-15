@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pong Game</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="flex flex-col items-center justify-center p-4">
+    <!-- Main Menu -->
+    <div id="mainMenu" class="menu-panel rounded-2xl p-8 text-center max-w-md w-full">
+        <h1 class="text-5xl font-bold text-cyan-400 neon-text mb-8">PONG</h1>
+        
+        <div class="space-y-4 mb-8">
+            <button id="startSingleBtn" class="btn-glow w-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold py-3 px-6 rounded-lg text-lg">
+                🎮 Single Player (vs AI)
+            </button>
+            <button id="startMultiBtn" class="btn-glow w-full bg-gradient-to-r from-purple-600 to-pink-500 text-white font-bold py-3 px-6 rounded-lg text-lg">
+                👥 Two Players
+            </button>
+        </div>
+        
+        <div class="mb-6">
+            <h3 class="text-white font-semibold mb-3">AI Difficulty</h3>
+            <div class="flex justify-center gap-2">
+                <button id="diffEasy" class="difficulty-btn bg-green-600 text-white px-4 py-2 rounded-lg font-medium">Easy</button>
+                <button id="diffMedium" class="difficulty-btn bg-yellow-600 text-white px-4 py-2 rounded-lg font-medium ring-2 ring-white">Medium</button>
+                <button id="diffHard" class="difficulty-btn bg-red-600 text-white px-4 py-2 rounded-lg font-medium">Hard</button>
+            </div>
+        </div>
+        
+        <div class="text-gray-400 text-sm">
+            <p class="mb-2"><strong class="text-cyan-400">Player 1:</strong> W / S keys</p>
+            <p><strong class="text-pink-400">Player 2:</strong> ↑ / ↓ arrows</p>
+        </div>
+    </div>
+    
+    <!-- Game Container -->
+    <div id="gameContainer" class="hidden flex flex-col items-center">
+        <!-- Score Board -->
+        <div class="flex items-center justify-between w-full max-w-2xl mb-4 px-4">
+            <div class="text-center">
+                <p class="text-cyan-400 font-semibold text-sm">PLAYER 1</p>
+                <p id="score1" class="text-5xl font-bold text-white neon-text">0</p>
+                <div id="powerUp1" class="text-xs text-green-400 power-up-indicator h-5"></div>
+            </div>
+            
+            <div class="text-center">
+                <p class="text-gray-400 text-sm" id="gameMode">VS AI</p>
+                <button id="pauseBtn" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-1 rounded text-sm mt-1">⏸ Pause</button>
+            </div>
+            
+            <div class="text-center">
+                <p class="text-pink-400 font-semibold text-sm" id="player2Label">AI</p>
+                <p id="score2" class="text-5xl font-bold text-white neon-text">0</p>
+                <div id="powerUp2" class="text-xs text-green-400 power-up-indicator h-5"></div>
+            </div>
+        </div>
+        
+        <!-- Canvas -->
+        <canvas id="gameCanvas" width="800" height="500"></canvas>
+        
+        <!-- Controls -->
+        <div class="mt-4 flex gap-4">
+            <button class="menu-btn bg-gray-700 hover:bg-gray-600 text-white px-6 py-2 rounded-lg font-medium">
+                ← Menu
+            </button>
+            <button class="restart-btn bg-blue-600 hover:bg-blue-500 text-white px-6 py-2 rounded-lg font-medium">
+                🔄 Restart
+            </button>
+        </div>
+    </div>
+    
+    <!-- Pause/Win Overlay -->
+    <div id="overlay" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+        <div class="menu-panel rounded-2xl p-8 text-center">
+            <h2 id="overlayTitle" class="text-4xl font-bold text-white mb-4">PAUSED</h2>
+            <p id="overlayMessage" class="text-gray-300 mb-6"></p>
+            <div class="space-x-4">
+                <button id="resumeBtn" class="bg-green-600 hover:bg-green-500 text-white px-6 py-2 rounded-lg font-medium">
+                    ▶ Resume
+                </button>
+                <button class="restart-btn bg-blue-600 hover:bg-blue-500 text-white px-6 py-2 rounded-lg font-medium">
+                    🔄 Restart
+                </button>
+                <button class="menu-btn bg-gray-700 hover:bg-gray-600 text-white px-6 py-2 rounded-lg font-medium">
+                    ← Menu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
